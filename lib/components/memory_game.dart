@@ -51,28 +51,26 @@ class MemoryGame extends FlameGame with TapCallbacks {
 
     final int cardCount = deck.length;
 
-    // 1. Compute best columns (full rows, balanced grid)
+
     int columns = _bestColumnCount(cardCount);
     int rows = cardCount ~/ columns;
 
-    // 2. Spacing independent of card size
     final double spacing = size.x * 0.02;
 
-    // 3. Compute card size so grid fits
     final double cardSize = min(
       (size.x - (columns - 1) * spacing) / columns,
       (size.y - (rows - 1) * spacing) / rows,
     );
 
-    // 4. Compute total grid size
+
     final gridWidth = columns * cardSize + (columns - 1) * spacing;
     final gridHeight = rows * cardSize + (rows - 1) * spacing;
 
-    // 5. Center grid
+
     final startX = (size.x - gridWidth) / 2;
     final startY = (size.y - gridHeight) / 2;
 
-    // 6. Add cards
+
     for (int i = 0; i < deck.length; i++) {
       int row = i ~/ columns;
       int col = i % columns;
@@ -109,7 +107,7 @@ class MemoryGame extends FlameGame with TapCallbacks {
     return best;
   }
 
-  // Called by MemoryCard
+
   void onCardTapped(MemoryCard card) {
     if (inputLocked) return;
     if (card.isFaceUp || card.isMatched) return;
